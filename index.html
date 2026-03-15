@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dyhia Daoudi — Embedded Systems Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0E1A;
+    --bg2: #0F1525;
+    --card: #131929;
+    --teal: #00D4AA;
+    --teal2: #00A882;
+    --orange: #FF6B35;
+    --white: #F0F4FF;
+    --gray: #8892AA;
+    --border: rgba(0,212,170,0.15);
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* GRID BACKGROUND */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,170,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,170,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--teal);
+    letter-spacing: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gray);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-content { max-width: 700px; }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--teal);
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--teal);
+  }
+
+  .hero-name {
+    font-family: var(--mono);
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    letter-spacing: -2px;
+  }
+
+  .hero-name span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--teal);
+  }
+
+  .hero-title {
+    font-size: 18px;
+    color: var(--gray);
+    font-weight: 300;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .hero-title strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 48px;
+  }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--teal);
+    letter-spacing: 1px;
+    background: rgba(0,212,170,0.05);
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 14px 28px;
+    background: var(--teal);
+    color: var(--bg);
+    border: none;
+    cursor: pointer;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: var(--teal2);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 14px 28px;
+    background: transparent;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+    cursor: pointer;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover {
+    background: rgba(0,212,170,0.08);
+    transform: translateY(-2px);
+  }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 340px;
+    height: 340px;
+    opacity: 0.15;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 200px;
+  }
+
+  .section-title {
+    font-family: var(--mono);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    margin-bottom: 60px;
+    letter-spacing: -1px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 16px;
+    color: var(--gray);
+    line-height: 1.8;
+  }
+
+  .about-text p { margin-bottom: 20px; }
+
+  .about-text strong { color: var(--white); font-weight: 500; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    transition: border-color 0.2s;
+  }
+
+  .stat-card:hover { border-color: var(--teal); }
+
+  .stat-number {
+    font-family: var(--mono);
+    font-size: 36px;
+    color: var(--teal);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  /* SKILLS */
+  .skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px 28px;
+    transition: all 0.3s;
+  }
+
+  .skill-group:hover {
+    border-color: var(--teal);
+    background: rgba(0,212,170,0.04);
+    transform: translateY(-4px);
+  }
+
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-item {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 10px;
+    background: rgba(0,212,170,0.06);
+    border: 1px solid rgba(0,212,170,0.2);
+    color: var(--white);
+    border-radius: 2px;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 36px 32px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--teal);
+    transition: height 0.3s;
+  }
+
+  .project-card:hover::before { height: 100%; }
+
+  .project-card:hover {
+    border-color: rgba(0,212,170,0.4);
+    transform: translateX(4px);
+  }
+
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .project-number {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(0,212,170,0.4);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .project-title {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 4px 10px;
+    background: rgba(255,107,53,0.1);
+    border: 1px solid rgba(255,107,53,0.3);
+    color: var(--orange);
+    border-radius: 2px;
+    letter-spacing: 1px;
+  }
+
+  /* EXPERIENCE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -37px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    background: var(--teal);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(0,212,170,0.15);
+  }
+
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .timeline-title {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .timeline-company {
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 16px;
+  }
+
+  .timeline-desc {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  .timeline-desc li {
+    margin-bottom: 8px;
+    padding-left: 16px;
+    position: relative;
+    list-style: none;
+  }
+
+  .timeline-desc li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  /* LANGUAGES */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .lang-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .lang-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-4px);
+  }
+
+  .lang-name {
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .lang-level {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 2px;
+  }
+
+  .lang-cert {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-title {
+    font-family: var(--mono);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.1;
+  }
+
+  .contact-title span { color: var(--teal); }
+
+  .contact-subtitle {
+    font-size: 16px;
+    color: var(--gray);
+    margin-top: 20px;
+    line-height: 1.6;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: all 0.3s;
+    color: var(--white);
+  }
+
+  .contact-link:hover {
+    border-color: var(--teal);
+    transform: translateX(8px);
+  }
+
+  .contact-link-icon {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--teal);
+    width: 20px;
+  }
+
+  .contact-link-text {
+    font-size: 14px;
+  }
+
+  .contact-link-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gray);
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 40px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 3px;
+    height: 0.85em;
+    background: var(--teal);
+    margin-left: 4px;
+    vertical-align: text-bottom;
+    animation: blink 1s infinite;
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.1s; }
+  .fade-up:nth-child(2) { animation-delay: 0.2s; }
+  .fade-up:nth-child(3) { animation-delay: 0.3s; }
+  .fade-up:nth-child(4) { animation-delay: 0.4s; }
+  .fade-up:nth-child(5) { animation-delay: 0.5s; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--teal2); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    #hero { padding: 100px 20px 60px; }
+    section { padding: 60px 20px; }
+    .about-grid, .projects-grid, .skills-container { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .lang-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; padding: 60px 20px; }
+    .hero-visual { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DD.ENG</div>
+  <ul class="nav-links">
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#skills">SKILLS</a></li>
+    <li><a href="#projects">PROJECTS</a></li>
+    <li><a href="#experience">EXPERIENCE</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="position:relative;z-index:1;">
+<section id="hero" style="padding-top:120px;padding-bottom:80px;max-width:1200px;margin:0 auto;">
+  <div class="hero-content">
+    <div class="hero-tag fade-up">EMBEDDED SYSTEMS ENGINEER</div>
+    <h1 class="hero-name fade-up">DYHIA<br><span>DAOUDI</span><span class="cursor"></span></h1>
+    <p class="hero-title fade-up">
+      Master's graduate in <strong>Embedded & Electronic Systems</strong> from USTHB · Building intelligent hardware-software systems for <strong>industrial IoT</strong> and real-world applications.
+    </p>
+    <div class="hero-badges fade-up">
+      <span class="badge">C / C++</span>
+      <span class="badge">FIRMWARE</span>
+      <span class="badge">PCB DESIGN</span>
+      <span class="badge">IoT</span>
+      <span class="badge">ESP32 / STM32</span>
+      <span class="badge">RTOS</span>
+      <span class="badge">MQTT / HTTP</span>
+      <span class="badge">PYTHON</span>
+    </div>
+    <div class="hero-cta fade-up">
+      <a href="#projects" class="btn-primary">VIEW PROJECTS</a>
+      <a href="https://github.com/dyhiadaoudi-boop" target="_blank" class="btn-outline">GITHUB</a>
+      <a href="#contact" class="btn-outline">CONTACT</a>
+    </div>
+  </div>
+
+  <!-- SVG CIRCUIT VISUAL -->
+  <svg class="hero-visual" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="120" y="120" width="100" height="100" stroke="#00D4AA" stroke-width="1.5"/>
+    <rect x="135" y="135" width="70" height="70" stroke="#00D4AA" stroke-width="0.8" stroke-dasharray="4 4"/>
+    <circle cx="170" cy="170" r="20" stroke="#00D4AA" stroke-width="1.5"/>
+    <line x1="170" y1="120" x2="170" y2="80" stroke="#00D4AA" stroke-width="1"/>
+    <line x1="170" y1="220" x2="170" y2="260" stroke="#00D4AA" stroke-width="1"/>
+    <line x1="120" y1="170" x2="80" y2="170" stroke="#00D4AA" stroke-width="1"/>
+    <line x1="220" y1="170" x2="260" y2="170" stroke="#00D4AA" stroke-width="1"/>
+    <circle cx="170" cy="80" r="5" fill="#00D4AA"/>
+    <circle cx="170" cy="260" r="5" fill="#00D4AA"/>
+    <circle cx="80" cy="170" r="5" fill="#00D4AA"/>
+    <circle cx="260" cy="170" r="5" fill="#00D4AA"/>
+    <line x1="120" y1="120" x2="60" y2="60" stroke="#00D4AA" stroke-width="0.5" stroke-dasharray="3 3"/>
+    <line x1="220" y1="120" x2="280" y2="60" stroke="#00D4AA" stroke-width="0.5" stroke-dasharray="3 3"/>
+    <line x1="120" y1="220" x2="60" y2="280" stroke="#00D4AA" stroke-width="0.5" stroke-dasharray="3 3"/>
+    <line x1="220" y1="220" x2="280" y2="280" stroke="#00D4AA" stroke-width="0.5" stroke-dasharray="3 3"/>
+    <circle cx="60" cy="60" r="8" stroke="#00D4AA" stroke-width="1"/>
+    <circle cx="280" cy="60" r="8" stroke="#00D4AA" stroke-width="1"/>
+    <circle cx="60" cy="280" r="8" stroke="#00D4AA" stroke-width="1"/>
+    <circle cx="280" cy="280" r="8" stroke="#00D4AA" stroke-width="1"/>
+    <circle cx="170" cy="170" r="50" stroke="#00D4AA" stroke-width="0.4" stroke-dasharray="2 6" opacity="0.5"/>
+    <circle cx="170" cy="170" r="90" stroke="#00D4AA" stroke-width="0.3" stroke-dasharray="1 8" opacity="0.3"/>
+    <circle cx="170" cy="170" r="130" stroke="#00D4AA" stroke-width="0.2" stroke-dasharray="1 10" opacity="0.2"/>
+  </svg>
+</section>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — ABOUT</div>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm an <strong>Electronics & Embedded Systems Engineer</strong> recently graduated from USTHB (Algiers, Algeria) with a Master's degree in June 2025.</p>
+      <p>My work sits at the <strong>intersection of hardware and software</strong> — I design PCBs, write firmware, integrate sensors, and build end-to-end IoT systems that work reliably in demanding environments.</p>
+      <p>My Master's thesis involved building a complete <strong>industrial monitoring system</strong> from scratch: custom PCB, C/C++ firmware on ESP32, multi-sensor integration, AI-based anomaly detection on Raspberry Pi, and a real-time web dashboard. Everything validated and documented.</p>
+      <p>I speak <strong>French (C2), English (C1)</strong>, Arabic and Kabyle natively. I'm open to remote opportunities with European teams and available immediately.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">HARDWARE PROJECTS</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">YEARS EMBEDDED DEV</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">C1</div>
+        <div class="stat-label">ENGLISH (IELTS)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4</div>
+        <div class="stat-label">LANGUAGES SPOKEN</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); max-width:100%; padding: 100px 0;">
+<div style="max-width:1200px; margin:0 auto; padding: 0 40px;">
+  <div class="section-label">02 — SKILLS</div>
+  <h2 class="section-title">Technical Stack</h2>
+  <div class="skills-container">
+    <div class="skill-group">
+      <div class="skill-group-title">MICROCONTROLLERS & SoCs</div>
+      <ul class="skill-list">
+        <li class="skill-item">ATmega328P</li>
+        <li class="skill-item">PIC</li>
+        <li class="skill-item">STM32</li>
+        <li class="skill-item">ESP32-S3</li>
+        <li class="skill-item">Raspberry Pi</li>
+        <li class="skill-item">FPGA</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">LANGUAGES</div>
+      <ul class="skill-list">
+        <li class="skill-item">C</li>
+        <li class="skill-item">C++</li>
+        <li class="skill-item">Python</li>
+        <li class="skill-item">VHDL</li>
+        <li class="skill-item">HTML</li>
+        <li class="skill-item">Bash</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">COMMUNICATION PROTOCOLS</div>
+      <ul class="skill-list">
+        <li class="skill-item">I2C</li>
+        <li class="skill-item">SPI</li>
+        <li class="skill-item">UART</li>
+        <li class="skill-item">CAN</li>
+        <li class="skill-item">MQTT</li>
+        <li class="skill-item">HTTP</li>
+        <li class="skill-item">Wi-Fi</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">HARDWARE DESIGN</div>
+      <ul class="skill-list">
+        <li class="skill-item">PCB Design</li>
+        <li class="skill-item">PCB Bring-up</li>
+        <li class="skill-item">GPIO Debug</li>
+        <li class="skill-item">Signal Routing</li>
+        <li class="skill-item">EasyEDA</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">SOFTWARE & TOOLS</div>
+      <ul class="skill-list">
+        <li class="skill-item">STM32CubeIDE</li>
+        <li class="skill-item">Keil uVision</li>
+        <li class="skill-item">VS Code</li>
+        <li class="skill-item">Renode</li>
+        <li class="skill-item">Xilinx ISE</li>
+        <li class="skill-item">Git</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">AI / DATA</div>
+      <ul class="skill-list">
+        <li class="skill-item">Anomaly Detection</li>
+        <li class="skill-item">Facial Recognition</li>
+        <li class="skill-item">Data Filtering</li>
+        <li class="skill-item">Real-time Monitoring</li>
+        <li class="skill-item">Anaconda</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">03 — PROJECTS</div>
+  <h2 class="section-title">What I've Built</h2>
+  <div class="projects-grid">
+
+    <div class="project-card featured">
+      <div>
+        <div class="project-number">01 — MASTER'S THESIS</div>
+        <h3 class="project-title">Intelligent Environmental Monitoring System for Industrial Data Centers</h3>
+        <p class="project-desc">End-to-end embedded system built from scratch: custom PCB design and validation, multi-sensor integration (BME280, MPU6050, PIR), C/C++ firmware for real-time data acquisition and filtering, ESP32-hosted web dashboard, and Raspberry Pi running AI-based anomaly detection and facial recognition security. Full hardware debugging (GPIO, I2C, SPI, UART bring-up) and long-duration reliability testing.</p>
+      </div>
+      <div>
+        <div class="project-tags" style="margin-bottom:16px;">
+          <span class="tag">ESP32-S3</span>
+          <span class="tag">RASPBERRY PI</span>
+          <span class="tag">C/C++</span>
+          <span class="tag">PCB</span>
+          <span class="tag">I2C / SPI</span>
+          <span class="tag">MQTT</span>
+          <span class="tag">AI</span>
+          <span class="tag">IoT</span>
+        </div>
+        <p class="project-desc" style="font-size:13px;">Key achievement: Designed, built and validated a complete system independently — from component selection to final test reports. Delivered clean technical documentation ready for handoff.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">02</div>
+      <h3 class="project-title">Intelligent Glove for Sign Language Translation</h3>
+      <p class="project-desc">Bachelor's project. Flex sensors + ATmega328P microcontroller + FTDI for USB communication + custom PCB for signal routing and integration.</p>
+      <div class="project-tags">
+        <span class="tag">ATMEGA328P</span>
+        <span class="tag">FLEX SENSORS</span>
+        <span class="tag">PCB</span>
+        <span class="tag">C</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">03</div>
+      <h3 class="project-title">RFID-Based Intelligent Access Control System</h3>
+      <p class="project-desc">Developed secure authentication logic with ATmega328P, PCB design, and RFID reader integration for access management.</p>
+      <div class="project-tags">
+        <span class="tag">RFID</span>
+        <span class="tag">ATMEGA328P</span>
+        <span class="tag">PCB</span>
+        <span class="tag">SECURITY</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">04</div>
+      <h3 class="project-title">Automatic Fire Detection & Suppression Prototype</h3>
+      <p class="project-desc">Integrated temperature and smoke sensors with actuators and PCB for real-time fire detection and automatic suppression triggering.</p>
+      <div class="project-tags">
+        <span class="tag">SENSORS</span>
+        <span class="tag">ACTUATORS</span>
+        <span class="tag">PCB</span>
+        <span class="tag">REAL-TIME</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">05</div>
+      <h3 class="project-title">FPGA Multiplier & Divider</h3>
+      <p class="project-desc">Implemented a hardware multiplier and divider on FPGA using VHDL with full simulation and arithmetic verification using Xilinx ISE.</p>
+      <div class="project-tags">
+        <span class="tag">FPGA</span>
+        <span class="tag">VHDL</span>
+        <span class="tag">XILINX</span>
+        <span class="tag">HDL</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">06</div>
+      <h3 class="project-title">Smart Parking System with Vehicle Detection</h3>
+      <p class="project-desc">Designed and integrated ultrasonic distance sensors for automated parking occupancy detection and real-time status reporting.</p>
+      <div class="project-tags">
+        <span class="tag">ULTRASONIC</span>
+        <span class="tag">IoT</span>
+        <span class="tag">AUTOMATION</span>
+        <span class="tag">C</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); max-width:100%; padding: 100px 0;">
+<div style="max-width:1200px; margin:0 auto; padding: 0 40px;">
+  <div class="section-label">04 — EXPERIENCE</div>
+  <h2 class="section-title">Work & Education</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-date">JAN 2025 — JUN 2025</div>
+      <div class="timeline-title">Technical Internship</div>
+      <div class="timeline-company">IAP Sonatrach — Technical Department, Algiers</div>
+      <ul class="timeline-desc">
+        <li>Studied and analyzed industrial monitoring systems used in data center environments</li>
+        <li>Implemented and tested environmental sensing modules for temperature, humidity, and door detection</li>
+        <li>Produced structured technical reports used by the engineering team</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">OCT 2022 — NOV 2022</div>
+      <div class="timeline-title">Technical Internship</div>
+      <div class="timeline-company">SCMI Meftah — Machine Automation Department</div>
+      <ul class="timeline-desc">
+        <li>Acquired working knowledge of Siemens PLCs and ladder programming</li>
+        <li>Observed and participated in cement production process automation</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">SEPT 2023 — JUN 2025</div>
+      <div class="timeline-title">Master's Degree — Electronics of Embedded Systems</div>
+      <div class="timeline-company">USTHB, University of Science and Technology Houari Boumediene, Algiers</div>
+      <ul class="timeline-desc">
+        <li>Specialization in embedded software, hardware design, IoT systems, and AI integration</li>
+        <li>Thesis: Intelligent Environmental Monitoring System for Industrial Data Centers</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">OCT 2020 — JUN 2023</div>
+      <div class="timeline-title">Bachelor's Degree — Electronics</div>
+      <div class="timeline-company">USTHB, Algiers</div>
+      <ul class="timeline-desc">
+        <li>Fundamentals of electronics, embedded systems, digital design, and signal processing</li>
+        <li>Final project: Intelligent Glove for Sign Language Translation</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="section-label">05 — LANGUAGES</div>
+  <h2 class="section-title">Communication</h2>
+  <div class="lang-grid">
+    <div class="lang-card">
+      <div class="lang-name">French</div>
+      <div class="lang-level">FLUENT</div>
+      <div class="lang-cert">TCF — C2</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">English</div>
+      <div class="lang-level">FLUENT</div>
+      <div class="lang-cert">IELTS — C1</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">Arabic</div>
+      <div class="lang-level">NATIVE</div>
+      <div class="lang-cert">&nbsp;</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">Kabyle</div>
+      <div class="lang-level">NATIVE</div>
+      <div class="lang-cert">&nbsp;</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--bg2); border-top: 1px solid var(--border); max-width:100%; padding:0;">
+  <div class="contact-inner">
+    <div>
+      <h2 class="contact-title">Let's<br>work<br><span>together.</span></h2>
+      <p class="contact-subtitle">Open to junior embedded software engineer roles, firmware development, and IoT projects — remote or on-site in Algeria.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:daoudi.dyhia@gmail.com" class="contact-link">
+        <span class="contact-link-icon">@</span>
+        <div>
+          <div class="contact-link-label">EMAIL</div>
+          <div class="contact-link-text">daoudi.dyhia@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:+213791911722" class="contact-link">
+        <span class="contact-link-icon">#</span>
+        <div>
+          <div class="contact-link-label">PHONE</div>
+          <div class="contact-link-text">+213 791 911 722</div>
+        </div>
+      </a>
+      <a href="https://github.com/dyhiadaoudi-boop" target="_blank" class="contact-link">
+        <span class="contact-link-icon">⌥</span>
+        <div>
+          <div class="contact-link-label">GITHUB</div>
+          <div class="contact-link-text">github.com/dyhiadaoudi-boop</div>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/dyhia-daoudi" target="_blank" class="contact-link">
+        <span class="contact-link-icon">in</span>
+        <div>
+          <div class="contact-link-label">LINKEDIN</div>
+          <div class="contact-link-text">linkedin.com/in/dyhia-daoudi</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  DYHIA DAOUDI · EMBEDDED SYSTEMS ENGINEER · ALGIERS, ALGERIA · 2025
+</footer>
+
+</body>
+</html>
